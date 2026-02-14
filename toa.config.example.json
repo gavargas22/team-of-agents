@@ -1,0 +1,29 @@
+{
+  "adapter": "claude",
+  "model": "claude-opus-4-6",
+  "mode": "sequential",
+  "maxIterations": 10,
+  "branchPrefix": "toa/",
+  "qualityChecks": ["npm test", "npm run lint"],
+  "slack": {
+    "enabled": true,
+    "mode": "webhook",
+    "webhookUrl": "",
+    "botToken": "",
+    "appToken": "",
+    "channelId": "",
+    "notifyOn": ["taskComplete", "taskFailed", "allComplete", "questionAsked", "iterationStart"]
+  },
+  "parallel": {
+    "agentCount": 4,
+    "lockDir": ".toa/current_tasks",
+    "syncInterval": 30
+  },
+  "paths": {
+    "prd": ".toa/prd.json",
+    "progress": ".toa/progress.txt",
+    "agents": "AGENTS.md",
+    "prompts": ".toa/prompts",
+    "logs": ".toa/logs"
+  }
+}
